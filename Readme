@@ -1,0 +1,17 @@
+
+# To conduct training and Evaluation of MLP model for ACR Prediction , follow the steps below #
+
+Step1.
+Go to directory folder "albumin" in linux terminal
+Typically, you can setup linux environment "WSL2" in Windows 10 or 11
+use "cd", "pwd" command to find "albumin" directory in linux terminal.
+
+Step2.
+Use the command below, in your linux terminal
+pip install -r requirements.txt
+
+Step3.
+input the command below, in your linux terminal
+python logistic_reg_train_test.py --gpu "0"
+
+

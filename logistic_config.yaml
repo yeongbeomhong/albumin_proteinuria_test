@@ -1,0 +1,44 @@
+
+# Logistic Regression Model Structure Configuration
+# dataset_choice options -> 1 : 9 input variables,   2 : 11 input variables,  3 :13 input variables,  4: 21 input variables, "CDM" : New large-volume training dataset)
+dataset_choice : "CDM" # 1 or 2 or 3 or 4(1 = model 1 = minimum information is fed to the model)
+test_set_choice : "KNHANES" # <- Not implemented yet (Dummy) 
+# dataset_choice will decides the csv file to load, and also decides the model's first layer's input size as well.
+n_layer : 4 # Number of FC layer to be stacked in DNN(MLP)
+n_intermediate_nodes : 4 # Size of activation vector in each layer.
+# size of final output is always 1-Dim scalar, cuz it is predicted_continuous_ACR
+final_layer_tanh : false # If you choose true, the final output(-inf~+inf) will be converted 
+use_leaky_relu : true
+
+# Choose training from scratch or training from checkpoint.
+load_checkpoint : false # If u wanna resume training of pre-trained model, use this.
+checkpoint_path : "./checkpoint/"
+
+# Save path of the Visualized performance of Classification
+ACR_predict_example_path : "./ACR_predict_example/" # 데이터 각각에 대해 모델이 A1,A2,A3그룹일 확률을 몇으로 예측했는지 기록
+confusion_matrix_path :  "./confusion_matrix/" # 데이터 전체에 대해 모델이 판정한 그룹(=확률이 최대인 그룹)과 GT label이 9가지 케이스에 대해 얼마나 일치하는지 기록
+label_predict_example_path : "./label_predict_example/"
+tsne_path : "./tsne/"
+# tsne : Visualization technique to plot high-dim activations in 2-D space
+# Check that activations with the same GT label form a single cluster
+
+test_period : 50 #unit : epoch 
+test_start : 300 #unit : epoch
+## Aim of setting test_start ##
+# During early phase of training, we dont need to assess the performance(It is trivial that the performance is poor)
+# -> We'd better start saving ACR_predictions, test_performance, confusion_matrix, t_sne after several train epochs finised
+
+
+# Training Method and Training Techniques
+train_split_portion : 80 #unit : %   #80 means 80% of total csv data will be used as training dataset
+loss_function : "CE" # Cross_Entropy loss for training
+classification_metric : "f1"  # During Test/Valid, Convert ACR_continuous_pred into ACR_discrete_label_pred, and then assess the F1 score.
+grad_clip_thres : 100.0 # Limit the gradient of Back-propagation to prevent it from exceeding threshold, which leads to "NaN(Not a number)"
+max_epoch : 3000
+lr_start : 0.02
+lr_decay_rate : 0.99 # The learning rate decreases every decay_period by multiplying it with the decay_rate.
+lr_decay_period : 50
+batch_size : 16 # Num of Data used for SGD in one iteration (Small batch leads to many iterations conducted for one epoch)
+num_workers : 0 # default : 0
+seed : 1
+weight_amp_A2_recall : [1.0, 2.0, 1.0] # or [1.0, 10.0, 1.0] [1.0, 5.0, 1.0] or none
